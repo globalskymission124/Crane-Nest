@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AlertCircle, Loader2 } from "lucide-react";
 import PassportUploadStep from "@/components/guest/PassportUploadStep";
 import TransferDetailsStep from "@/components/guest/TransferDetailsStep";
@@ -8,6 +8,7 @@ import BookingCompleteStep from "@/components/guest/BookingCompleteStep";
 import type { Destination, PassportFormData, Room, TransferFormData } from "@/lib/types";
 import { submitBooking } from "@/lib/guestBooking";
 import { autoSignInWithPassport } from "@/lib/stays/auth";
+import { fetchReservationPrefill, getReservationToken } from "@/lib/craneLink";
 
 type GuestStep = "passport" | "details" | "submitting" | "submitError" | "complete";
 
@@ -29,6 +30,17 @@ export default function GuestFlowPage() {
   const [room, setRoom] = useState<Room | null>(null);
   const [bookingReference, setBookingReference] = useState<string>("");
   const [submitError, setSubmitError] = useState<string>("");
+
+  // 管理画面で「質問形式の登録」に切り替えてあるときは、予約つき QR（?r=）からの人を /q へ。
+  // 聞けない・今までのまま のときは何もしない（今までの画面がそのまま出る）。
+  useEffect(() => {
+    if (!getReservationToken()) return;
+    let off = false;
+    fetchReservationPrefill().then((p) => {
+      if (!off && p?.flow === "q") window.location.replace(`/q${window.location.search}`);
+    }).catch(() => {});
+    return () => { off = true; };
+  }, []);
 
   const handlePassportNext = (data: PassportFormData) => {
     setPassport(data);
