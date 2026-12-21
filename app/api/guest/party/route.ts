@@ -85,7 +85,7 @@ async function latestTransfer(token: string): Promise<string | null> {
 /** 赤ちゃんの表 (migration 0042) がもう作られているか。まだなら画面に「赤ちゃん」の入口を出さない */
 export async function GET() {
   try {
-    const { error } = await supabaseAdmin().from("transfer_request_infants").select("id", { head: true, count: "exact" }).limit(1);
+    const { error } = await supabaseAdmin().from("transfer_request_infants").select("id").limit(1);
     return NextResponse.json({ ok: true, infants: !error }, { headers: noStore });
   } catch {
     return NextResponse.json({ ok: true, infants: false }, { headers: noStore });
