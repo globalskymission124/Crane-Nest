@@ -10,7 +10,7 @@ import { compressImage, uploadPassportPhoto } from "@/lib/guestBooking";
 import CountrySelect from "./CountrySelect";
 import { fromMrz, fromPhone, fromBrowser, fromText } from "@/lib/countries";
 
-const AUTO_SCAN_STORAGE_KEY = "crane_passport_auto_scan_enabled";
+export const AUTO_SCAN_STORAGE_KEY = "crane_passport_auto_scan_enabled";
 
 // =========================================================
 // パスポートMRZ（機械読取領域）のパース
@@ -166,10 +166,10 @@ async function runTesseractOcr(imageUrl: string): Promise<{ fullName: string; pa
   }
 }
 
-type Phase = "idle" | "manual" | "processing" | "done" | "ocr_failed";
+export type Phase = "idle" | "manual" | "processing" | "done" | "ocr_failed";
 
 // 1名分の入力状態（代表者・同行者で共通）
-interface GuestState {
+export interface GuestState {
   id: string;
   phase: Phase;
   previewUrl: string | null;
@@ -185,7 +185,7 @@ interface GuestState {
   photoPath: string | null;
 }
 
-function createGuestState(): GuestState {
+export function createGuestState(): GuestState {
   return {
     id: (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : String(Math.random()),
     phase: "idle",
@@ -219,7 +219,7 @@ interface GuestCaptureCardProps {
   onRemove?: () => void;
 }
 
-function GuestCaptureCard({ guest, index, isPrimary, autoScanEnabled, onPatch, onRemove }: GuestCaptureCardProps) {
+export function GuestCaptureCard({ guest, index, isPrimary, autoScanEnabled, onPatch, onRemove }: GuestCaptureCardProps) {
   const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
