@@ -32,6 +32,10 @@ export interface ReservationPrefill {
   room: string | null; // お部屋の漢字 1 文字（例: 「春」）
   checkOut: string | null; // "YYYY-MM-DD"
   guest: string | null;
+  /** 予約の言語 (ja/en/zh/ko)。わからなければ null */
+  lang?: string | null;
+  /** 登録画面: classic (今まで) / q (質問形式) */
+  flow?: "classic" | "q";
 }
 
 let cache: Promise<ReservationPrefill | null> | null = null;
@@ -42,7 +46,7 @@ export function fetchReservationPrefill(): Promise<ReservationPrefill | null> {
   if (!cache) {
     cache = fetch(`${SWITCH_URL}/api/cn/prefill?r=${encodeURIComponent(token)}`, { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
-      .then((j) => (j?.ok ? { room: j.room ?? null, checkOut: j.checkOut ?? null, guest: j.guest ?? null } : null))
+      .then((j): ReservationPrefill | null => (j?.ok ? { room: j.room ?? null, checkOut: j.checkOut ?? null, guest: j.guest ?? null, lang: j.lang ?? null, flow: j.flow === "q" ? ("q" as const) : ("classic" as const) } : null))
       .catch(() => null);
   }
   return cache;
