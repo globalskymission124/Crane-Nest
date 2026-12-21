@@ -70,6 +70,9 @@ const T: Record<string, L> = {
   },
 };
 
+/** 「自分のパスポートがない赤ちゃん・お子さま」の入口は出さない（わざと選ぶ人がいるため。人数の違いはドライバーが ＋／− で直す） */
+const SHOW_BABY = false;
+
 class Guard extends Component<{ children: ReactNode }, { bad: boolean }> {
   state = { bad: false };
   static getDerivedStateFromError() { return { bad: true }; }
@@ -222,7 +225,7 @@ function Panel({ className = "", refreshKey = 0 }: { className?: string; refresh
           </div>
         )}
 
-        {canBaby && <button type="button" onClick={() => setBaby(true)} className="mt-3 flex w-full items-center justify-center gap-1.5 text-xs font-semibold text-slate-500 underline underline-offset-2">
+        {SHOW_BABY && canBaby && <button type="button" onClick={() => setBaby(true)} className="mt-3 flex w-full items-center justify-center gap-1.5 text-xs font-semibold text-slate-500 underline underline-offset-2">
           <Baby className="h-3.5 w-3.5" /> {t.baby}
         </button>}
       </div>
