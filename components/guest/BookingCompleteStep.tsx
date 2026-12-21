@@ -11,6 +11,7 @@ import JapanTravelCard from "@/components/stays/JapanTravelCard";
 import LanguageSwitcher from "./LanguageSwitcher";
 import WifiAccessCard from "./WifiAccessCard";
 import ConciergeButton from "./ConciergeButton";
+import GroupPanel from "./GroupPanel";
 import { countryName } from "@/lib/countries";
 
 interface BookingCompleteStepProps {
@@ -158,6 +159,9 @@ export default function BookingCompleteStep({
         <h1 className="mt-1 text-xl font-bold">{t.complete.title}</h1>
         <p className="mt-2 text-sm text-slate-500">{t.complete.description}</p>
       </header>
+
+      {/* ご家族の登録（あと◯人・次の人・家族 QR・赤ちゃん）。予約つき QR から来たときだけ出る。失敗しても他はそのまま */}
+      <GroupPanel className="mb-5" />
 
       {/* コンシェルジュ (Crane-Interigent-Switch) へ。車内でまだなら 🌏 WELCOME の地球儀がそこで流れる */}
       <ConciergeButton className="mb-5" />
